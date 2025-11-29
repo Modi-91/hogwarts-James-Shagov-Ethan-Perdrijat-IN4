@@ -6,7 +6,11 @@
 #de l'utilisateur
 
 def ask_text(message):
-    return
+    text=input(message)
+    while len(text)<=0 or text.isspace():
+        text=input(message)
+    cleantext=text.strip()
+    return cleantext
 
 ########################################################################################################################
 #Fonction n°2
@@ -16,7 +20,13 @@ def ask_text(message):
 #soit obtenu. Elle retourne ensuite l'entier validé.
 
 def ask_number(message, min_val=None, max_val=None):
-    return
+    val=int(input(message))
+    while val!=int:
+        val=int(input(message))
+    if min_val is not None and max_val is not None:
+        while val<min_val or val>max_val:
+            val=int(input(message))
+    return val
 
 ########################################################################################################################
 #Fonction n°3
@@ -25,4 +35,9 @@ def ask_number(message, min_val=None, max_val=None):
 #redemande la saisie jusqu'à ce qu'un choix valide soit effectué. Elle retourne ensuite la valeur choisie parmi les options.
 
 def ask_choice(message, options):
-    return
+    for i in options:
+        print(i,options[i])
+    choice=int(input(message))
+    while 1>choice or choice>len(options):
+        choice=int(input(message))
+    return choice
