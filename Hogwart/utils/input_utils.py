@@ -41,5 +41,4 @@ def ask_choice(message, options):
     while choice != int:
         while 1>choice or choice>len(options):
             choice=int(input(message))
-        choice = int(input(message))
     return choice
