@@ -6,11 +6,10 @@
 #de l'utilisateur
 
 def ask_text(message):
-    cleantext=""
     text=input(message)
     while len(text)<=0 or text.isspace():
         text=input(message)
-    cleantext=text.strip()
+    cleantext = text.strip()
     return cleantext
 
 ########################################################################################################################
