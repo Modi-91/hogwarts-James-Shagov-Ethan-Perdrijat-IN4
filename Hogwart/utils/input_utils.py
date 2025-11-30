@@ -38,8 +38,8 @@ def ask_choice(message, options):
     for i in options:
         print(i,options[i])
     choice=int(input(message))
-    while 1>choice or choice>len(options):
-        while choice!= int:
+    while choice != int:
+        while 1>choice or choice>len(options):
             choice=int(input(message))
         choice = int(input(message))
     return choice
