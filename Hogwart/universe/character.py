@@ -26,7 +26,6 @@ def init_character(last_name, first_name, attributes):
     dico["Attributes"]=attributes
     return dico
 
-
 ########################################################################################################################
 #Fonction n°2
 #Cette fonction affiche les informations du personnage:
@@ -58,7 +57,8 @@ def display_character(character):
 #player's character's current amount of money.
 
 def modify_money(character, amount):
-    return
+    character["Money"]+=amount
+
 
 ########################################################################################################################
 #Fonction n°4
