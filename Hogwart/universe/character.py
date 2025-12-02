@@ -45,20 +45,12 @@ def init_character(last_name, first_name, attributes):
 
 def display_character(character):
     print('character profile :')
-    print('last name :')
-
-
-
-    return
-
-
-
-
-
-
-
-
-
+    print('last name :', character["Last Name"])
+    print('first_name :', character["First Name"])
+    print('money :',character["Money"])
+    print('inventory :',character["Inventory"])
+    print('spells :',character["Spells"])
+    print('attributes :',character["Attributes"])
 
 ########################################################################################################################
 #Fonction n°3
