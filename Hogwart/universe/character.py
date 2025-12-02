@@ -1,4 +1,5 @@
-from Hogwart.utils import input_utils as input_utils
+from ..utils.input_utils import *
+
 ########################################################################################################################
 #Fonction n°1
 #Cette fonction crée un dictionnaire pour représenter le personnage du joueur, en utilisant la structure suivante:
@@ -10,11 +11,18 @@ from Hogwart.utils import input_utils as input_utils
 #    "Spells": liste_vide, [cite: 242]
 #    "Attributes": dictionnaire_d'attributs [cite: 243]
 #    }
-input_utils.ask_text('chose the name of your character')
-
+Inventory=[]
+Spells=[]
+ask_number("give a number",min_val=1,max_val=10)
 def init_character(last_name, first_name, attributes):
     attributes = {}
-
+    t = ask_text("Enter the last name of your character")
+    attributes["Last Name"] = t
+    t = ask_text("Enter the first name of your character")
+    attributes["First Name"] = t
+    attributes["Money"]=100
+    attributes["Inventory"]=Inventory
+    attributes["Spells"]=Spells
     return attributes
 
 
