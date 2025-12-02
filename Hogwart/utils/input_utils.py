@@ -48,7 +48,6 @@ def ask_choice(message, options):
 #This function takes a file path as a parameter, opens the file in read mode (using UTF-8 encoding
 #to correctly handle special characters), reads its contents as JSON using json.load(), and returns
 #the data as a Python dictionary or list, depending on the JSON file’s structure.
-
 import json
 
 def read_json_file(file_path):
