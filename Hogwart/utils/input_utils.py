@@ -9,8 +9,8 @@ def ask_text(message):
     text=input(message)
     while len(text)<=0 or text.isspace():
         text=input(message)
-    cleantext = text.strip()
-    return cleantext
+    text = text.strip()
+    return text
 
 ########################################################################################################################
 #Fonction n°2
