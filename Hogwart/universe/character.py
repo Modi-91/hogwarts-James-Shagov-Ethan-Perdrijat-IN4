@@ -10,7 +10,7 @@ from Hogwart.utils import input_utils as input_utils
 #    "Spells": liste_vide, [cite: 242]
 #    "Attributes": dictionnaire_d'attributs [cite: 243]
 #    }
-input_utils.ask_text('chose the name of your character')
+input_utils.ask_text('chose the name of your character :')
 
 def init_character(last_name, first_name, attributes):
     attributes = {}
