@@ -42,3 +42,22 @@ def ask_choice(message, options):
         while 1>choice or choice>len(options):
             choice=int(input(message))
     return choice
+
+########################################################################################################################
+#Fonction n°4
+#This function takes a file path as a parameter, opens the file in read mode (using UTF-8 encoding
+#to correctly handle special characters), reads its contents as JSON using json.load(), and returns
+#the data as a Python dictionary or list, depending on the JSON file’s structure.
+import json
+
+def read_json_file(file_path):
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+        return data
+    except FileNotFoundError:
+        print(f"Erreur : Le fichier spécifié n'a pas été trouvé à l'emplacement : {file_path}")
+        return None
+    except json.JSONDecodeError:
+        print(f"Erreur : Le fichier {file_path} n'est pas un fichier JSON valide.")
+        return None
