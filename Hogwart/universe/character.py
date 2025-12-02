@@ -26,7 +26,6 @@ def init_character(last_name, first_name, attributes):
     return attributes
 
 
-
 ########################################################################################################################
 #Fonction n°2
 #Cette fonction affiche les informations du personnage:
