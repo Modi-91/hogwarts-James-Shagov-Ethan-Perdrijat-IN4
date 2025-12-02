@@ -24,9 +24,16 @@ def update_house_points(houses, house_name, points):
 #as the winner. In the event of a tie, all the houses that are tied are listed.
 
 def display_winning_house(houses):
-    h=[]
-    pts=[]
+    Winners=[]
+    max = 0
     for house in houses:
+        if houses[house] > max:
+            max = houses[house]
+    for house in houses:
+        if houses[house]==max:
+            Winners.append(houses[house])
+
+
 
 
 
