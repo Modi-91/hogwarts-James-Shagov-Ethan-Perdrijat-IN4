@@ -15,15 +15,16 @@ Inventory=[]
 Spells=[]
 ask_number("give a number",min_val=1,max_val=10)
 def init_character(last_name, first_name, attributes):
-    attributes = {}
-    t = ask_text("Enter the last name of your character")
-    attributes["Last Name"] = t
-    t = ask_text("Enter the first name of your character")
-    attributes["First Name"] = t
-    attributes["Money"]=100
-    attributes["Inventory"]=Inventory
-    attributes["Spells"]=Spells
-    return attributes
+    dico = {}
+    last_name = ask_text("Enter the last name of your character")
+    dico["Last Name"] = last_name
+    first_name = ask_text("Enter the first name of your character")
+    dico["First Name"] = first_name
+    dico["Money"]=100
+    dico["Inventory"]=Inventory
+    dico["Spells"]=Spells
+    dico["Attributes"]=attributes
+    return dico
 
 
 ########################################################################################################################
@@ -43,7 +44,21 @@ def init_character(last_name, first_name, attributes):
 #Toute nouvelle information qui pourrait être ajoutée au personnage plus tard.
 
 def display_character(character):
+    print('character profile :')
+    print('last name :')
+
+
+
     return
+
+
+
+
+
+
+
+
+
 
 ########################################################################################################################
 #Fonction n°3
