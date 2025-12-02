@@ -54,12 +54,8 @@ def display_character(character):
 
 ########################################################################################################################
 #Fonction n°3
-#
-#
-#
-#
-#
-#
+#This function receives a positive or negative integer (the amount parameter) and adds it to the
+#player's character's current amount of money.
 
-def add_item(character, key, item):
+def modify_money(character, amount):
     return
