@@ -11,11 +11,8 @@
 #    }
 
 def init_character(last_name, first_name, attributes):
-    attributes = {last_name:"", first_name:""}
-    last_name = input("Enter the last name of your character: ")
-    first_name = input("Enter the first name of your character: ")
-    attributes[last_name] = last_name
-    attributes[first_name] = first_name
+    attributes = {}
+
     return attributes
 
 
