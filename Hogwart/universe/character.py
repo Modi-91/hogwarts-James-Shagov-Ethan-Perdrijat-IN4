@@ -59,3 +59,13 @@ def display_character(character):
 
 def modify_money(character, amount):
     return
+
+########################################################################################################################
+#Fonction n°4
+#This function adds an item to the list corresponding to the field specified by the key parameter in
+#the character dictionary. The key can be either 'Inventory' or 'Spells'. The item, passed as a string,
+#is appended to the specified list.
+
+def add_item(character, key, item):
+
+    return
