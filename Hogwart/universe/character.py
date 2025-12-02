@@ -67,5 +67,4 @@ def modify_money(character, amount):
 #is appended to the specified list.
 
 def add_item(character, key, item):
-
-    return
+    character[key]=item
