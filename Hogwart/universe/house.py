@@ -32,13 +32,52 @@ def display_winning_house(houses):
     for house in houses:
         if houses[house]==max:
             Winners.append(houses[house])
-
+    print(Winners)
 
 
 
 
 ########################################################################################################################
-#Fonction n°3
-
+#Fonction n°3This function determines a player’s house by combining the character’s personal attributes with
+#their answers to the Sorting Hat’s personality test during the sorting ceremony. It takes the
+#following parameters:
+#This function determines a player’s house by combining the character’s personal attributes with
+#their answers to the Sorting Hat’s personality test during the sorting ceremony. It takes the
+#following parameters:
+questions = [
+ (
+ "You see a friend in danger. What do you do?",
+ ["Rush to help", "Think of a plan", "Seek help", "Stay calm and observe"],
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
+ ),
+ (
+ "Which trait describes you best?",
+ ["Brave and loyal", "Cunning and ambitious", "Patient and hardworking", "Intelligent and curious"],
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
+ ),
+ (
+ "When faced with a difficult challenge, you...",
+ ["Charge in without hesitation", "Look for the best strategy", "Rely on your friends",
+ "Analyze the problem"],
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
+ )
+]
+attributes={
+    "courage": 0,
+    "ambition":0,
+    "loyalty":0,
+    "intelligence":0
+    }
 def assign_house(character, questions):
+    houses["Gryffindor"]=  2 * character[attributes["courage"]]
+    houses["Slytherin"] = 2 * character[attributes["ambition"]]
+    houses["Hufflepuff"] = 2 * character[attributes["loyalty"]]
+    houses["Ravenclaw"] = 2 * character[attributes["intelligence"]]
+
+    for question,answers,house in questions:
+        print(question)
+        nbq=0
+        for answer in answers:
+            nbq+=1
+            print(nbq,". ",answer)
     return
