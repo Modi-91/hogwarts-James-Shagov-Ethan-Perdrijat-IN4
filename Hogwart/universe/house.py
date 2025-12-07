@@ -51,9 +51,9 @@ def display_winning_house(houses):
                     print(f"Votre maison finale est : **{maison_choisie.upper()}** !")
                     break
                 else:
-                    print(f"❌ Numéro invalide. Veuillez choisir un numéro entre 1 et {len(winners)}.")
+                    print(f"Numéro invalide. Veuillez choisir un numéro entre 1 et {len(winners)}.")
             except ValueError:
-                print("❌ Entrée invalide. Veuillez entrer un numéro (ex: 1).")
+                print("Entrée invalide. Veuillez entrer un numéro (ex: 1).")
 
 
 
