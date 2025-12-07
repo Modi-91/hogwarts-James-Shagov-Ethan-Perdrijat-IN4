@@ -23,38 +23,17 @@ def update_house_points(houses, house_name, points):
 #of houses with the current scores as a parameter. If only one house is in the lead, it is displayed
 #as the winner. In the event of a tie, all the houses that are tied are listed.
 
-
 def display_winning_house(houses):
-    if not houses:
-        print("Aucun score de maison à afficher.")
-        return
-    max_score = max(houses.values())
-    winners = []
-    for house_name, score in houses.items():
-        if score == max_score and max_score > 0:  # S'assurer que le score n'est pas zéro partout
-            winners.append(house_name)
-    if len(winners) == 0:
-        print("Il semble qu'aucun score n'ait été attribué. Le Choixpeau est confus!")
-    elif len(winners) == 1:
-        print(f"Le Choixpeau a parlé ! Votre maison est : **{winners[0].upper()}** avec {max_score} points !")
-    else:
-        print(f"Égalité ! Vous avez un score de **{max_score}** points pour les maisons suivantes :")
-        for i, house_name in enumerate(winners):
-            print(f"  [{i + 1}] {house_name}")
-        while True:
-            try:
-                choix_utilisateur = input("\nLe Choixpeau vous laisse choisir ! Entrez le numéro de la maison que vous préférez : ")
-                choix_index = int(choix_utilisateur) - 1
-                if 0 <= choix_index < len(winners):
-                    maison_choisie = winners[choix_index]
-                    print(f"\n✨ Excellent choix. Le Choixpeau vous accepte dans votre nouvelle maison.")
-                    print(f"Votre maison finale est : **{maison_choisie.upper()}** !")
-                    break
-                else:
-                    print(f"Numéro invalide. Veuillez choisir un numéro entre 1 et {len(winners)}.")
-            except ValueError:
-                print("Entrée invalide. Veuillez entrer un numéro (ex: 1).")
-
+    Winners=[]
+    max = 0
+    for house in houses:
+        if houses[house] > max:
+            max = houses[house]
+    for house in houses:
+        if houses[house]==max:
+            Winners.append(house)
+    finalres = ",".join(Winners)
+    print(finalres)
 
 
 
@@ -96,20 +75,18 @@ def assign_house(houses, attributes, questions):
             print(f"  [{j + 1}] {reponse}")
         while True:
             try:
-                choix = input(f"Votre choix (entrez le numéro 1 à {len(reponses)}): ")
+                choix = input(f"Your choice: ")
                 choix_index = int(choix) - 1
                 if 0 <= choix_index < len(reponses):
                     maison_gagnee = maisons_associees[choix_index]
                     houses[maison_gagnee] += 3
                     break
                 else:
-                    print(f" Numéro invalide. Veuillez choisir un numéro entre 1 et {len(reponses)}.")
+                    print(f" Invalid value. Please choose a value between 1 and {len(reponses)}.")
             except ValueError:
-                print(" Entrée invalide. Veuillez entrer un numéro.")
+                print(" Invalid value. Please enter a number.")
+    display_winning_house(houses)
     return houses
 
-
-final_scores = assign_house(houses, attributes, questions)
-
-print(final_scores)
+assign_house(houses, attributes, questions)
 
