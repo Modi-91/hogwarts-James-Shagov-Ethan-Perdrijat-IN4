@@ -46,23 +46,16 @@ def display_winning_house(houses):
 #their answers to the Sorting Hat’s personality test during the sorting ceremony. It takes the
 #following parameters:
 questions = [
- (
- "You see a friend in danger. What do you do?",
+ ("You see a friend in danger. What do you do?",
  ["Rush to help", "Think of a plan", "Seek help", "Stay calm and observe"],
- ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
- ),
- (
- "Which trait describes you best?",
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]),
+ ("Which trait describes you best?",
  ["Brave and loyal", "Cunning and ambitious", "Patient and hardworking", "Intelligent and curious"],
- ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
- ),
- (
- "When faced with a difficult challenge, you...",
- ["Charge in without hesitation", "Look for the best strategy", "Rely on your friends",
- "Analyze the problem"],
- ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
- )
-]
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]),
+ ("When faced with a difficult challenge, you...",
+ ["Charge in without hesitation", "Look for the best strategy", "Rely on your friends","Analyze the problem"],
+ ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"])
+ ]
 attributes={
     "courage": 0,
     "ambition":0,
@@ -74,11 +67,22 @@ def assign_house(character, questions):
     houses["Slytherin"] = 2 * character[attributes["ambition"]]
     houses["Hufflepuff"] = 2 * character[attributes["loyalty"]]
     houses["Ravenclaw"] = 2 * character[attributes["intelligence"]]
+    for i, (question, reponses, maisons_associees) in enumerate(questions):
+        print(f"\n Question {i + 1}: {question}")
+        for j, reponse in enumerate(reponses):
+            print(f"  [{j + 1}] {reponse}")
+        while True:
+            try:
+                choix = input(f"Votre choix (entrez le numéro 1 à {len(reponses)}): ")
+                choix_index = int(choix) - 1
 
-    for question,answers,house in questions:
-        print(question)
-        nbq=0
-        for answer in answers:
-            nbq+=1
-            print(nbq,". ",answer)
-    return
+                if 0 <= choix_index < len(reponses):
+                    maison_gagnee = maisons_associees[choix_index]
+                    houses[maison_gagnee] += 1
+
+                    print(f" Votre choix donne 1 point à {maison_gagnee}.")
+                else:
+                    print(f" Numéro invalide. Veuillez choisir un numéro entre 1 et {len(reponses)}.")
+            except ValueError:
+                print("Entrée invalide. Veuillez entrer un numéro.")
+    return houses
