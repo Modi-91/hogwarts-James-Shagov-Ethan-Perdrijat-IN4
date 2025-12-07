@@ -31,9 +31,9 @@ def display_winning_house(houses):
             max = houses[house]
     for house in houses:
         if houses[house]==max:
-            Winners.append(houses[house])
-    for houses in Winners:
-        print(houses,",",end="")
+            Winners.append(house)
+    finalres = ",".join(Winners)
+    print(finalres)
 
 
 
@@ -75,20 +75,18 @@ def assign_house(houses, attributes, questions):
             print(f"  [{j + 1}] {reponse}")
         while True:
             try:
-                choix = input(f"Votre choix (entrez le numéro 1 à {len(reponses)}): ")
+                choix = input(f"Your choice: ")
                 choix_index = int(choix) - 1
                 if 0 <= choix_index < len(reponses):
                     maison_gagnee = maisons_associees[choix_index]
-                    houses[maison_gagnee] += 1
-                    print(
-                        f" -> Votre choix donne 1 point à {maison_gagnee}. Score actuel de {maison_gagnee}: {houses[maison_gagnee]}")
+                    houses[maison_gagnee] += 3
                     break
                 else:
-                    print(f" Numéro invalide. Veuillez choisir un numéro entre 1 et {len(reponses)}.")
+                    print(f" Invalid value. Please choose a value between 1 and {len(reponses)}.")
             except ValueError:
-                print(" Entrée invalide. Veuillez entrer un numéro.")
+                print(" Invalid value. Please enter a number.")
+    display_winning_house(houses)
     return houses
 
-
-final_scores = assign_house(houses, attributes, questions)
+assign_house(houses, attributes, questions)
 
