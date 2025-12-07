@@ -62,11 +62,16 @@ attributes={
     "loyalty":0,
     "intelligence":0
     }
-def assign_house(character, questions):
-    houses["Gryffindor"]=  2 * character[attributes["courage"]]
-    houses["Slytherin"] = 2 * character[attributes["ambition"]]
-    houses["Hufflepuff"] = 2 * character[attributes["loyalty"]]
-    houses["Ravenclaw"] = 2 * character[attributes["intelligence"]]
+
+def assign_house(houses, character_attributes, questions):
+    print("--- Initialisation des scores ---")
+    houses["Gryffindor"] = 2 * character_attributes.get("courage", 0)
+    houses["Slytherin"] = 2 * character_attributes.get("ambition", 0)
+    houses["Hufflepuff"] = 2 * character_attributes.get("loyalty", 0)
+    houses["Ravenclaw"] = 2 * character_attributes.get("intelligence", 0)
+
+    print(f"Scores de départ : {houses}")
+    print("\n--- Quiz du Choixpeau ---")
     for i, (question, reponses, maisons_associees) in enumerate(questions):
         print(f"\n Question {i + 1}: {question}")
         for j, reponse in enumerate(reponses):
@@ -75,14 +80,14 @@ def assign_house(character, questions):
             try:
                 choix = input(f"Votre choix (entrez le numéro 1 à {len(reponses)}): ")
                 choix_index = int(choix) - 1
-
                 if 0 <= choix_index < len(reponses):
                     maison_gagnee = maisons_associees[choix_index]
                     houses[maison_gagnee] += 1
-
-                    print(f" Votre choix donne 1 point à {maison_gagnee}.")
+                    print(
+                        f" -> Votre choix donne 1 point à {maison_gagnee}. Score actuel de {maison_gagnee}: {houses[maison_gagnee]}")
+                    break
                 else:
                     print(f" Numéro invalide. Veuillez choisir un numéro entre 1 et {len(reponses)}.")
             except ValueError:
-                print("Entrée invalide. Veuillez entrer un numéro.")
+                print(" Entrée invalide. Veuillez entrer un numéro.")
     return houses
