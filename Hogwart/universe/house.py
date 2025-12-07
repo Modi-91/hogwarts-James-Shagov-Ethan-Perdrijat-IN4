@@ -69,9 +69,6 @@ def assign_house(houses, character_attributes, questions):
     houses["Slytherin"] = 2 * character_attributes.get("ambition", 0)
     houses["Hufflepuff"] = 2 * character_attributes.get("loyalty", 0)
     houses["Ravenclaw"] = 2 * character_attributes.get("intelligence", 0)
-
-    print(f"Scores de départ : {houses}")
-    print("\n--- Quiz du Choixpeau ---")
     for i, (question, reponses, maisons_associees) in enumerate(questions):
         print(f"\n Question {i + 1}: {question}")
         for j, reponse in enumerate(reponses):
@@ -91,3 +88,21 @@ def assign_house(houses, character_attributes, questions):
             except ValueError:
                 print(" Entrée invalide. Veuillez entrer un numéro.")
     return houses
+
+
+
+
+# Un exemple de dictionnaire d'attributs rempli
+character_attributes = {
+    "courage": 5,
+    "ambition": 2,
+    "loyalty": 8,
+    "intelligence": 3
+}
+
+
+# Exécution de la fonction corrigée
+final_scores = assign_house(houses, character_attributes, questions)
+
+print("\n=== SCORES FINAUX ===")
+print(final_scores)
