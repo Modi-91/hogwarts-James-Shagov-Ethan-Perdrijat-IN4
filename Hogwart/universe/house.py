@@ -32,7 +32,8 @@ def display_winning_house(houses):
     for house in houses:
         if houses[house]==max:
             Winners.append(houses[house])
-    print(Winners)
+    for houses in Winners:
+        print(houses,",",end="")
 
 
 
