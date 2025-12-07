@@ -63,12 +63,12 @@ attributes={
     "intelligence":0
     }
 
-def assign_house(houses, character_attributes, questions):
+def assign_house(houses, attributes, questions):
     print("--- Initialisation des scores ---")
-    houses["Gryffindor"] = 2 * character_attributes.get("courage", 0)
-    houses["Slytherin"] = 2 * character_attributes.get("ambition", 0)
-    houses["Hufflepuff"] = 2 * character_attributes.get("loyalty", 0)
-    houses["Ravenclaw"] = 2 * character_attributes.get("intelligence", 0)
+    houses["Gryffindor"] = 2 * attributes.get("courage", 0)
+    houses["Slytherin"] = 2 * attributes.get("ambition", 0)
+    houses["Hufflepuff"] = 2 * attributes.get("loyalty", 0)
+    houses["Ravenclaw"] = 2 * attributes.get("intelligence", 0)
     for i, (question, reponses, maisons_associees) in enumerate(questions):
         print(f"\n Question {i + 1}: {question}")
         for j, reponse in enumerate(reponses):
@@ -90,19 +90,5 @@ def assign_house(houses, character_attributes, questions):
     return houses
 
 
+final_scores = assign_house(houses, attributes, questions)
 
-
-# Un exemple de dictionnaire d'attributs rempli
-character_attributes = {
-    "courage": 5,
-    "ambition": 2,
-    "loyalty": 8,
-    "intelligence": 3
-}
-
-
-# Exécution de la fonction corrigée
-final_scores = assign_house(houses, character_attributes, questions)
-
-print("\n=== SCORES FINAUX ===")
-print(final_scores)
