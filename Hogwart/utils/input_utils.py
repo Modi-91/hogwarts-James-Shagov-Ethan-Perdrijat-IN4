@@ -25,12 +25,12 @@ def ask_number(message, min_val=None, max_val=None):
         try:
             x = int(input(message))
             if min_val is not None and x < min_val:
-                print("Erreur : La valeur doit être au moins {}.".format(min_val))
+                print("Error : The value cannot be lower than {}.".format(min_val))
             if max_val is not None and x > max_val:
-                print("Erreur : La valeur ne peut pas dépasser {}.".format(max_val))
+                print("Error : The value cannot be higher than {}.".format(max_val))
             return x
         except ValueError:
-            print("Erreur : Veuillez entrer un nombre entier valide.")
+            print("Error : Please enter a valid integer.")
 
 
 # Exemple d'utilisation :
@@ -43,12 +43,13 @@ def ask_number(message, min_val=None, max_val=None):
 #redemande la saisie jusqu'à ce qu'un choix valide soit effectué. Elle retourne ensuite la valeur choisie parmi les options.
 
 def ask_choice(message, options):
-    for i in options:
-        print(i,options[i])
-    choice=int(input(message))
+    print(message)
+    for i in range(len(options)):
+        print(i + 1,'.', options[i])
+    choice=int(input("Your choice: "))
     while choice != int:
         while 1>choice or choice>len(options):
-            choice=int(input(message))
+            choice=int(input("Your choice: "))
     return choice
 
 ########################################################################################################################
