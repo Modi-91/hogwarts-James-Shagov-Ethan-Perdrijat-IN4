@@ -2,6 +2,7 @@
 #Fonction n°1
 #This function is used to update the score of a specific house. It takes as a parameter a dictionary
 #where the keys are the house names and the values are their current points :
+import random
 houses = {
  "Gryffindor": 0,
  "Slytherin": 0,
@@ -32,9 +33,8 @@ def display_winning_house(houses):
     for house in houses:
         if houses[house]==max:
             Winners.append(house)
-    finalres = ",".join(Winners)
-
-    print(finalres)
+    finalres = random.choice(Winners)
+    print("Your future house will be:",finalres)
 
 
 
@@ -86,6 +86,9 @@ def assign_house(houses, attributes, questions):
                     print(f" Invalid value. Please choose a value between 1 and {len(reponses)}.")
             except ValueError:
                 print(" Invalid value. Please enter a number.")
+    print("Summary of scores:")
+    for house in houses:
+        print(house,":",houses[house]," points")
     display_winning_house(houses)
 
     return houses
