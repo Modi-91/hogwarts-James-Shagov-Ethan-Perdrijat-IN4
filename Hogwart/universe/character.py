@@ -13,19 +13,22 @@ from Hogwart.utils.input_utils import *
 #    }
 Inventory=[]
 Spells=[]
-ask_number("give a number",min_val=1,max_val=10)
+
+attributes={
+    "courage": 0,
+    "ambition":0,
+    "loyalty":0,
+    "intelligence":0
+    }
 
 def at(attributes):
     print("choose your attributes")
     for elt in attributes:
-        print(elt,'level (1-10): ', end='')
-        x = int(input())
-        while x<1 or x>10:
-            x=int(input())
-        attributes[elt] = x
-
-
+        print(elt, end=' ')
+        x = ask_number('level (1-10): ',min_val=1,max_val=10)
+        attributes[elt]=x
     return attributes
+
 def init_character(last_name, first_name, attributes):
     dico = {}
     last_name = ask_text("Enter the last name of your character")
@@ -37,7 +40,7 @@ def init_character(last_name, first_name, attributes):
     dico["Spells"]=Spells
     dico["Attributes"]=at(attributes)
     return dico
-
+print(init_character())
 ########################################################################################################################
 #Fonction n°2
 #Cette fonction affiche les informations du personnage:

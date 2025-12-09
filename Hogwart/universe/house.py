@@ -58,9 +58,9 @@ questions = [
  ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"])
  ]
 attributes={
-    "courage": 4,
-    "ambition":2,
-    "loyalty":1,
+    "courage": 0,
+    "ambition":0,
+    "loyalty":0,
     "intelligence":0
     }
 

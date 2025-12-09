@@ -19,15 +19,23 @@ def ask_text(message):
 #entre une valeur invalide ou en dehors des limites, la fonction redemande la saisie jusqu'à ce qu'un nombre correct
 #soit obtenu. Elle retourne ensuite l'entier validé.
 
-def ask_number(message, min_val=None, max_val=None):
-    val=int(input(message))
-    while val!=int:
-        val=int(input(message))
-    if min_val is not None and max_val is not None:
-        while val<min_val or val>max_val:
-            val=int(input(message))
-    return val
 
+def ask_number(message, min_val=None, max_val=None):
+    while True:
+        try:
+            x = int(input(message))
+            if min_val is not None and x < min_val:
+                print("Erreur : La valeur doit être au moins {}.".format(min_val))
+            if max_val is not None and x > max_val:
+                print("Erreur : La valeur ne peut pas dépasser {}.".format(max_val))
+            return x
+        except ValueError:
+            print("Erreur : Veuillez entrer un nombre entier valide.")
+
+
+# Exemple d'utilisation :
+# niveau = ask_number("Entrez votre niveau (1-10) : ", min_val=1, max_val=10)
+# print(f"Niveau choisi : {niveau}")
 ########################################################################################################################
 #Fonction n°3
 #Cette fonction affiche une liste numérotée d'options et invite l'utilisateur à faire une sélection en entrant le numéro
