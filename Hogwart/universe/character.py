@@ -30,8 +30,7 @@ def at(attributes):
     return attributes
 
 
-last_name = ask_text("Enter the last name of your character")
-first_name = ask_text("Enter the first name of your character")
+
 def init_character(last_name, first_name, attributes):
     dico = {"Last Name": last_name,
             "First Name": first_name,
@@ -41,7 +40,6 @@ def init_character(last_name, first_name, attributes):
             "Attributes": at(attributes)
             }
     return dico
-
 
 ########################################################################################################################
 #Fonction n°2
@@ -85,3 +83,6 @@ def modify_money(character, amount):
 
 def add_item(character, key, item):
     character[key]+=item
+
+
+
