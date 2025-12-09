@@ -14,6 +14,18 @@ from ..utils.input_utils import *
 Inventory=[]
 Spells=[]
 ask_number("give a number",min_val=1,max_val=10)
+
+def at(attributes):
+    print("choose your attributes")
+    for elt in attributes:
+        print(elt,'level (1-10): ', end='')
+        x = int(input())
+        while x<1 or x>10:
+            x=int(input())
+        attributes[elt] = x
+
+
+    return attributes
 def init_character(last_name, first_name, attributes):
     dico = {}
     last_name = ask_text("Enter the last name of your character")
@@ -23,7 +35,7 @@ def init_character(last_name, first_name, attributes):
     dico["Money"]=100
     dico["Inventory"]=Inventory
     dico["Spells"]=Spells
-    dico["Attributes"]=attributes
+    dico["Attributes"]=at(attributes)
     return dico
 
 ########################################################################################################################
