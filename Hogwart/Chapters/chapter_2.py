@@ -1,4 +1,5 @@
 from Hogwart.utils.input_utils import *
+from Hogwart.universe.character import attributes
 def meet_friends():
     NewFriends= {"Ron Wesley": ("Hi! I'm Ron Weasley. Mind if I sit with you?",
                                 ["Sure, have a seat!", "Sorry, I prefer to travel alone."],
@@ -12,7 +13,16 @@ def meet_friends():
     for friend,(greeting,options,attribs) in NewFriends.items():
         print(greeting)
         index=ask_choice("How do you respond?",options)
-
-
+        attrib=attribs[index]
+        if attrib == "courage":
+            attributes["courage"]+=1
+        elif attrib == "ambition":
+            attributes["ambition"]+=1
+        elif attrib == "loyalty":
+            attributes["loyalty"]+=1
+            print(attributes)
+        elif attrib == "intelligence":
+            attributes["intelligence"]+=1
     return NewFriends
 meet_friends()
+
