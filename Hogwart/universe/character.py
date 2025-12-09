@@ -29,18 +29,20 @@ def at(attributes):
         attributes[elt]=x
     return attributes
 
+
+last_name = ask_text("Enter the last name of your character")
+first_name = ask_text("Enter the first name of your character")
 def init_character(last_name, first_name, attributes):
-    dico = {}
-    last_name = ask_text("Enter the last name of your character")
-    dico["Last Name"] = last_name
-    first_name = ask_text("Enter the first name of your character")
-    dico["First Name"] = first_name
-    dico["Money"]=100
-    dico["Inventory"]=Inventory
-    dico["Spells"]=Spells
-    dico["Attributes"]=at(attributes)
+    dico = {"Last Name": last_name,
+            "First Name": first_name,
+            "Money": 100,
+            "Inventory": Inventory,
+            "Spells": Spells,
+            "Attributes": at(attributes)
+            }
     return dico
-print(init_character())
+
+
 ########################################################################################################################
 #Fonction n°2
 #Cette fonction affiche les informations du personnage:
