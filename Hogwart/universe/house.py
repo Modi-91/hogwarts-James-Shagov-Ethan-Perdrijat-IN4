@@ -33,6 +33,7 @@ def display_winning_house(houses):
         if houses[house]==max:
             Winners.append(house)
     finalres = ",".join(Winners)
+
     print(finalres)
 
 
@@ -86,6 +87,7 @@ def assign_house(houses, attributes, questions):
             except ValueError:
                 print(" Invalid value. Please enter a number.")
     display_winning_house(houses)
+
     return houses
 
 assign_house(houses, attributes, questions)
