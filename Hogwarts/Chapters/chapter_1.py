@@ -1,4 +1,4 @@
-from Hogwart.universe.character import*
+from universe.character import*
 
 def introduction():
     print("""
