@@ -65,6 +65,7 @@ def display_character(character):
     print('inventory :',character["Inventory"])
     print('spells :',character["Spells"])
     print('attributes :',character["Attributes"])
+    return character
 
 ########################################################################################################################
 #Fonction n°3
