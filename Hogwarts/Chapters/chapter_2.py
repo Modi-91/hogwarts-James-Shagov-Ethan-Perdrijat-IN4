@@ -1,7 +1,7 @@
 from universe import character
 from universe.character import *
 from universe.house import *
-from Hogwarts.utils.input_utils import *
+
 
 
 def meet_friends(character):
@@ -148,4 +148,4 @@ def start_chapter_2(character):
     input()
     print("📚 Get ready for your first day of classes! 📚")
     print()
-print(start_chapter_2(character))
+start_chapter_2(character)
