@@ -1,56 +1,83 @@
-character={}
-
-from universe.character import *
-from universe.house import *
-from utils.input_utils import *
+from Hogwarts.utils.input_utils import *
+from Hogwarts.universe.character import *
+from Hogwarts.universe.house import *
 import random
-def learn_spells(character,file_path="../data/spells.json"):
-    allthespells=read_json_file("../data/spells.json")
-    print("You begin your magic lessons at Hogwarts...")
 
-    if "spells" not in character:
-        character["spells"] = []
+def learn_spells(character, file_path="data/spells.json"):
+    print("\nYou begin your magic lessons at Hogwarts...")
+    spells_data = load_file(file_path)
 
-    neededspells={
-        "Offensive": 1,
-        "Defensive": 1,
-        "Utility": 3
-    }
+offensive = []
+defensive = []
+utility = []
 
-    typeofspells={
-        "Offensive": [],
-        "Defensive": [],
-        "Utility": []
-    }
+    for spell in spells_data:
+        if spell["type"] == "Offensive":
+            offensive.append(spell)
+        elif spell["type"] == "Defensive":
+            defensive.append(spell)
+        elif spell["type"] == "Utility":
+            utility.append(spell)
 
-    for spell in allthespells:
-        spelltype = spell["type"]
-        if spelltype in typeofspells:
-            typeofspells[spelltype].append(spell)
+    learned_spells = []
 
-    spells=[]
+    s1 = random.choice(offensive)
+    learned_spells.append(s1)
 
-    for spelltype,nb in neededspells.items():
-        availablespells=typeofspells[spelltype]
-        for i in range(nb):
-            if availablespells:
-                spell=random.choice(availablespells)
-                availablespells.remove(spell)
-                spells.append(spell)
-                character["spells"].append(spell)
+    s2 = random.choice(defensive)
+    learned_spells.append(s2)
 
-                print("You have just learned a new spell:", spell["name"],"(",spell["type"],')')
-                input("Press Enter to continue...")
-                print()
+    while len(learned_spells) < 5:
+        s = random.choice(utility)
+        if s not in learned_spells:
+            learned_spells.append(s)
 
-    print("You have completed your basic spell training at Hogwarts!")
-    print()
-    print("Here are the spells you now master:")
-    print()
-    for spell in spells:
-        print(spell["name"],"(",spell["type"],'):',spell["description"])
+    for spell in learned_spells:
+        add_item(character, "Spells", spell["name"])
+        print(f"You have just learned the spell: {spell['name']} ({spell['type']})")
+        input("Press Enter to continue...")
 
+        print("\nYou have completed your basic spell training at Hogwarts!")
+        print("Here are the spells you now master:")
+    for spell in learned_spells:
+        print(f"- {spell['name']} ({spell['type']}): {spell['description']}")
 
-    return character
-learn_spells(character,'file_path="../data/spells.json")')
+def magic_quiz(character, file_path="data/magic_quiz.json"):
+    print("\nWelcome to the Hogwarts magic quiz!")
+    print("Answer the 4 questions correctly to earn points for your house.")
+
+    questions_data = load_file(file_path)
+    selected_questions = []
+
+    while len(selected_questions) < 4:
+        q = random.choice(questions_data)
+        if q not in selected_questions:
+            selected_questions.append(q)
+
+    score = 0
+    i = 1
+    for item in selected_questions:
+        print(f"{i}. {item['question']}")
+        user_answer = ask_text("> ")
+
+    if user_answer.strip().lower() == item['answer'].strip().lower():
+        print("Correct answer! +25 points for your house.")
+        score += 25
+    else:
+        print(f"Wrong answer. The correct answer was: {item['answer']}")
+        i += 1
+
+    print(f"Score obtained: {score} points")
+    return score
+
+def start_chapter_3(character, houses):
+    learn_spells(character)
+    points = magic_quiz(character)
+
+    user_house = character.get("House")
+    if user_house:
+        update_house_points(houses, user_house, points)
+
+display_winning_house(houses)
+display_character(character)
 
