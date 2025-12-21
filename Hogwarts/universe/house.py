@@ -3,7 +3,10 @@
 #This function is used to update the score of a specific house. It takes as a parameter a dictionary
 #where the keys are the house names and the values are their current points :
 import random
-houses = {
+
+from utils.input_utils import ask_choice
+
+houses_ = {
  "Gryffindor": 0,
  "Slytherin": 0,
  "Hufflepuff": 0,
@@ -15,26 +18,27 @@ houses = {
 #warning message is displayed. This function does not return a value but modifies the dictionary
 #passed as a parameter directly
 
-def update_house_points(houses, house_name, points):
-    houses[house_name] += points
-    return houses
+def update_house_points(houses_, house_name, points):
+    houses_[house_name] += points
+    return houses_
 ########################################################################################################################
 #Fonction n°2
 #This function displays the house with the highest score at a given moment. It receives a dictionary
 #of houses with the current scores as a parameter. If only one house is in the lead, it is displayed
 #as the winner. In the event of a tie, all the houses that are tied are listed.
 
-def display_winning_house(houses):
+def display_winning_house(houses_):
     Winners=[]
     max = 0
-    for house in houses:
-        if houses[house] > max:
-            max = houses[house]
-    for house in houses:
-        if houses[house]==max:
+    for house in houses_:
+        if houses_[house] > max:
+            max = houses_[house]
+    for house in houses_:
+        if houses_[house]==max:
             Winners.append(house)
-    finalres = random.choice(Winners)
-    print("Your future house will be:",finalres)
+    finalhouse = random.choice(Winners)
+    return finalhouse
+
 
 
 
@@ -64,34 +68,24 @@ attributes={
     "intelligence":0
     }
 
-def assign_house(houses, attributes, questions):
-    print("--- Initialisation des scores ---")
-    houses["Gryffindor"] = 2 * attributes.get("courage", 0)
-    houses["Slytherin"] = 2 * attributes.get("ambition", 0)
-    houses["Hufflepuff"] = 2 * attributes.get("loyalty", 0)
-    houses["Ravenclaw"] = 2 * attributes.get("intelligence", 0)
-    for i, (question, reponses, maisons_associees) in enumerate(questions):
-        print(f"\n Question {i + 1}: {question}")
-        for j, reponse in enumerate(reponses):
-            print(f"  [{j + 1}] {reponse}")
-        while True:
-            try:
-                choix = input(f"Your choice: ")
-                choix_index = int(choix) - 1
-                if 0 <= choix_index < len(reponses):
-                    maison_gagnee = maisons_associees[choix_index]
-                    houses[maison_gagnee] += 3
-                    break
-                else:
-                    print(f" Invalid value. Please choose a value between 1 and {len(reponses)}.")
-            except ValueError:
-                print(" Invalid value. Please enter a number.")
-    print("Summary of scores:")
-    for house in houses:
-        print(house,":",houses[house]," points")
-    display_winning_house(houses)
+def assign_house(character, questions):
+    houses_["Gryffindor"] = 2 * character.attributes.get("courage", 0)
+    houses_["Slytherin"] = 2 * character.attributes.get("ambition", 0)
+    houses_["Hufflepuff"] = 2 * character.attributes.get("loyalty", 0)
+    houses_["Ravenclaw"] = 2 * character.attributes.get("intelligence", 0)
+    for step in questions:
+        choice=ask_choice(step[0],step[1])
+        c = 0
+        for nb in houses_:
+            c += 1
+            if c == choice:
+                    house_name = nb
+        update_house_points(houses_, house_name, 3)
+        print()
 
-    return houses
 
-assign_house(houses, attributes, questions)
+
+    return houses_
+
+
 
