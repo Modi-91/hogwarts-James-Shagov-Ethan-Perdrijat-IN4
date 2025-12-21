@@ -27,6 +27,7 @@ def create_character():
     character = init_character(last_name, first_name, attributes)
     print("")
     print(display_character(character))
+    return character
 
 def receive_letter():
     print("An owl flies through the window, delivering a letter sealed with the Hogwarts crest...")
@@ -49,6 +50,7 @@ def receive_letter():
             
             The magical world will never know you existed... Game over.
             """)
+    return
 
 def meet_hagrid():
     print("""
@@ -62,6 +64,7 @@ def meet_hagrid():
     x=int(input("Your choice: "))
     if x == 1:
         print("Hagrid gently insists and takes you along anyway!")
+    return
 
 CATALOGUE_ITEMS = {
     1: {"name": "Magic Wand", "price": 35, "required": True},
@@ -219,14 +222,15 @@ def buy_supplies(character):
         for attr, value in character['Attributes'].items():
             print(f"- {attr} : {value}")
 
-    return True
+    return
 
 def start_chapter_1():
     print(introduction())
-    print(create_character())
+    mon_personnage = create_character()
     print(receive_letter())
     print(meet_hagrid())
-    print(buy_supplies(character))
+    print(buy_supplies(mon_personnage))
     print("End of Chapter 1! Your adventure begins at Hogwarts...")
-    print(display_character(character))
+    print(display_character(mon_personnage))
+
 print(start_chapter_1())
