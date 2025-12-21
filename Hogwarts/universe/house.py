@@ -2,9 +2,7 @@
 #Fonction n°1
 #This function is used to update the score of a specific house. It takes as a parameter a dictionary
 #where the keys are the house names and the values are their current points :
-import random
 
-from utils.input_utils import ask_choice
 
 houses_ = {
  "Gryffindor": 0,
