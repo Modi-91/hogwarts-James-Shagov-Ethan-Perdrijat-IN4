@@ -1,6 +1,6 @@
-from Hogwart.universe import character
-from Hogwart.universe.character import*
-import json
+from Hogwarts.utils.input_utils import *
+from Hogwarts.universe.character import *
+
 
 def introduction():
     print("""

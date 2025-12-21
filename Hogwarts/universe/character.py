@@ -1,4 +1,4 @@
-from utils.input_utils import *
+from Hogwarts.utils.input_utils import *
 
 ########################################################################################################################
 #Fonction n°1

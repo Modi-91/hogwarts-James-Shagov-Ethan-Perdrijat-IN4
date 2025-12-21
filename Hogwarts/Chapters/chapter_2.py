@@ -1,7 +1,5 @@
-from universe import character
-from universe.character import *
-from universe.house import *
-from utils.input_utils import *
+from Hogwarts.utils.input_utils import *
+from Hogwarts.universe.character import *
 
 
 def meet_friends(character):
