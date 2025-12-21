@@ -1,3 +1,5 @@
+import Hogwarts.utils.input_utils as input_utils
+import random
 ########################################################################################################################
 #Fonction n°1
 #This function is used to update the score of a specific house. It takes as a parameter a dictionary
