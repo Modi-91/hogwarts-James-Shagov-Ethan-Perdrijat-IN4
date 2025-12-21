@@ -1,6 +1,10 @@
-from utils.input_utils import *
+from universe import character
 from universe.character import attributes
-def meet_friends():
+from universe.house import *
+from utils.input_utils import *
+
+
+def meet_friends(character):
     NewFriends= {"Ron Weasley": ("Hi! I'm Ron Weasley. Mind if I sit with you?",
                                 ["Sure, have a seat!", "Sorry, I prefer to travel alone."],
                                 {"loyalty": 1, "ambition": 1}),
@@ -24,7 +28,7 @@ def meet_friends():
             c+=1
             if c==index:
                 attrib = nb
-        attributes[attrib]+=1
+        character.attributes[attrib]+=1
 
         if friend == "Ron Weasley":
             if index == 0:
@@ -56,7 +60,76 @@ def meet_friends():
     print("The train continues its journey. Hogwarts Castle appears on the horizon...")
     print("Your choices already say a lot about your personality!")
     print()
-    print("Your updated attributes:", attributes)
+    print("Your updated attributes:", character.attributes)
     return NewFriends
-meet_friends()
+
+def welcome_message():
+    print("Welcome to Hogwarts Castle!, Press enter to continue to the following message")
+    print()
+    print("The great wooden doors of Hogwarts creak open before you. Standing in the")
+    print("entrance hall, backlit by floating candles, is an elderly wizard with a long")
+    print("silver beard and half-moon spectacles that twinkle with barely contained mischief.")
+    input()
+    print()
+    print('"Ah, welcome, welcome!" Professor Dumbledore\'s voice echoes warmly through')
+    print('the vast space. "Another year begins, and with it, countless possibilities')
+    print('unfold like the pages of an unwritten book."')
+    input()
+    print()
+    print("He gestures broadly at the castle around you.")
+    input()
+    print()
+    print('"Hogwarts has stood for over a thousand years as a sanctuary of learning,')
+    print('friendship, and—dare I say—the occasional bit of well-intentioned rule-bending.')
+    print('Within these walls, you will discover not only the secrets of magic, but')
+    print('perhaps more importantly, the truth of who you are meant to become."')
+    input()
+    print()
+    print("His eyes twinkle behind his spectacles.")
+    input()
+    print()
+    print('"Remember, it is our choices that show what we truly are, far more than our')
+    print('abilities. Choose wisely, choose bravely, and do try to stay out of the')
+    print('Forbidden Forest after dark. The creatures there have rather strong opinions')
+    print('about uninvited guests."')
+    input()
+    print()
+    print("He smiles kindly.")
+    input()
+    print()
+    print('"Now then, shall we see where the Sorting Hat believes you belong?"')
+    print()
+    input("Press Enter to continue to the Sorting Ceremony...")
+
+def sorting_ceremony(character):
+    print("The sorting ceremony begins in the Great Hall...")
+    print("The Sorting Hat observes you for a long time before asking its questions:")
+    print()
+    assign_house(character, questions)
+    print("Summary of scores:")
+    for house in houses_:
+        print(house,":",houses_[house]," points")
+    finalhouse=display_winning_house(houses_)
+    print("The sorting hat exclaims:", finalhouse, "!!!")
+    print("You join the", finalhouse, "students to loud cheers!")
+    return character
+
+def enter_common_room(character):
+    houses=read_json_file('../data/houses.json')
+    finalhouse=display_winning_house(houses_)
+    print('You follow the prefects through the castle corridors...')
+    print()
+    for house in houses:
+        if house == finalhouse:
+            house_info=houses[house]
+            print(house_info["emoji"],house_info["description"])
+            print()
+            print(house_info["installation_message"])
+            print()
+            colors=",".join(house_info["colors"])
+            print("Your house colors: ",colors)
+
+
+
+
 

@@ -32,14 +32,14 @@ def at(attributes):
 
 
 def init_character(last_name, first_name, attributes):
-    dico = {"Last Name": last_name,
+    character = {"Last Name": last_name,
             "First Name": first_name,
             "Money": 100,
             "Inventory": Inventory,
             "Spells": Spells,
             "Attributes": at(attributes)
             }
-    return dico
+    return character
 
 ########################################################################################################################
 #Fonction n°2
