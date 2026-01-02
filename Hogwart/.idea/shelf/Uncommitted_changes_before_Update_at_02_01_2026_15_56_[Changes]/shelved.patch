@@ -1,0 +1,50 @@
+Index: ../Hogwarts/Chapters/chapter_3.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>from Hogwarts.utils.input_utils import *\r\nfrom Hogwarts.universe.character import *\r\nfrom Hogwarts.universe.house import *\r\nimport random\r\n\r\ndef learn_spells(character, file_path=\"data/spells.json\"):\r\n    print(\"\\nYou begin your magic lessons at Hogwarts...\")\r\n    spells_data = read_json_file(file_path)\r\n\r\noffensive = []\r\ndefensive = []\r\nutility = []\r\n\r\n    for spell in spells_data:\r\n        if spell[\"type\"] == \"Offensive\":\r\n            offensive.append(spell)\r\n        elif spell[\"type\"] == \"Defensive\":\r\n            defensive.append(spell)\r\n        elif spell[\"type\"] == \"Utility\":\r\n            utility.append(spell)\r\n\r\n    learned_spells = []\r\n\r\n    s1 = random.choice(offensive)\r\n    learned_spells.append(s1)\r\n\r\n    s2 = random.choice(defensive)\r\n    learned_spells.append(s2)\r\n\r\n    while len(learned_spells) < 5:\r\n        s = random.choice(utility)\r\n        if s not in learned_spells:\r\n            learned_spells.append(s)\r\n\r\n    for spell in learned_spells:\r\n        add_item(character, \"Spells\", spell[\"name\"])\r\n        print(f\"You have just learned the spell: {spell['name']} ({spell['type']})\")\r\n        input(\"Press Enter to continue...\")\r\n\r\n        print(\"\\nYou have completed your basic spell training at Hogwarts!\")\r\n        print(\"Here are the spells you now master:\")\r\n    for spell in learned_spells:\r\n        print(f\"- {spell['name']} ({spell['type']}): {spell['description']}\")\r\n\r\ndef magic_quiz(character, file_path=\"data/magic_quiz.json\"):\r\n    print(\"\\nWelcome to the Hogwarts magic quiz!\")\r\n    print(\"Answer the 4 questions correctly to earn points for your house.\")\r\n\r\n    questions_data = read_json_file(file_path)\r\n    selected_questions = []\r\n\r\n    while len(selected_questions) < 4:\r\n        q = random.choice(questions_data)\r\n        if q not in selected_questions:\r\n            selected_questions.append(q)\r\n\r\n    score = 0\r\n    i = 1\r\n    for item in selected_questions:\r\n        print(f\"{i}. {item['question']}\")\r\n        user_answer = ask_text(\"> \")\r\n\r\n    if user_answer.strip().lower() == item['answer'].strip().lower():\r\n        print(\"Correct answer! +25 points for your house.\")\r\n        score += 25\r\n    else:\r\n        print(f\"Wrong answer. The correct answer was: {item['answer']}\")\r\n        i += 1\r\n\r\n    print(f\"Score obtained: {score} points\")\r\n    return score\r\n\r\ndef start_chapter_3(character, houses):\r\n    learn_spells(character)\r\n    points = magic_quiz(character)\r\n\r\n    user_house = character.get(\"House\")\r\n    if user_house:\r\n        update_house_points(houses, user_house, points)\r\n\r\ndisplay_winning_house(houses)\r\ndisplay_character(character)\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/../Hogwarts/Chapters/chapter_3.py b/../Hogwarts/Chapters/chapter_3.py
+--- a/../Hogwarts/Chapters/chapter_3.py	(revision 0c978d27a851cf87c6d0727c7f7607e3d932e095)
++++ b/../Hogwarts/Chapters/chapter_3.py	(date 1767363881158)
+@@ -3,6 +3,9 @@
+ from Hogwarts.universe.house import *
+ import random
+ 
++from utils.input_utils import read_json_file
++
++
+ def learn_spells(character, file_path="data/spells.json"):
+     print("\nYou begin your magic lessons at Hogwarts...")
+     spells_data = read_json_file(file_path)
+Index: ../Hogwarts/Chapters/chapter_4.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/../Hogwarts/Chapters/chapter_4.py b/../Hogwarts/Chapters/chapter_4.py
+--- a/../Hogwarts/Chapters/chapter_4.py	(revision 0c978d27a851cf87c6d0727c7f7607e3d932e095)
++++ b/../Hogwarts/Chapters/chapter_4.py	(date 1767365796092)
+@@ -1,0 +1,20 @@
++from universe.house import *
++from data import *
++import json
++def is_player(house):
++    finalhouse = display_winning_house(houses_)
++    if house==finalhouse:
++        return True
++    else:
++        return False
++
++def create_team(house, team_data, is_player=False, player=None):
++    read_json_file(data/teams_quidditch.json)
++    team={
++        'name': house,
++        'score': 0,
++        'has_scored': 0,
++        'has_stopped': 0,
++        'caught_snitch': False,
++
++    }
+\ No newline at end of file
