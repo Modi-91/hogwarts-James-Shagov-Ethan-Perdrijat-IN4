@@ -40,8 +40,8 @@ def learn_spells(character, file_path="data/spells.json"):
         print(f"You have just learned the spell: {spell['name']} ({spell['type']})")
         input("Press Enter to continue...")
 
-        print("\nYou have completed your basic spell training at Hogwarts!")
-        print("Here are the spells you now master:")
+    print("\nYou have completed your basic spell training at Hogwarts!")
+    print("Here are the spells you now master:")
     for spell in learned_spells:
         print(f"- {spell['name']} ({spell['type']}): {spell['description']}")
 
@@ -67,7 +67,7 @@ def magic_quiz(character, file_path="data/magic_quiz.json"):
             score += 25
         else:
             print(f"Wrong answer. The correct answer was: {item['answer']}")
-            i += 1
+        i += 1
 
     print(f"Score obtained: {score} points")
     return score
