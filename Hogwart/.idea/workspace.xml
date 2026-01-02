@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="494ac7d4-649b-4788-bfd4-c28942fb52ab" name="Changes" comment="debut chp4">
+    <list default="true" id="494ac7d4-649b-4788-bfd4-c28942fb52ab" name="Changes" comment="fct1 chp4">
       <change beforePath="$PROJECT_DIR$/../Hogwarts/Chapters/chapter_4.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Hogwarts/Chapters/chapter_4.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -97,7 +97,7 @@
       <workItem from="1766340654212" duration="1845000" />
       <workItem from="1766507388416" duration="1861000" />
       <workItem from="1766513329795" duration="655000" />
-      <workItem from="1767352006828" duration="7357000" />
+      <workItem from="1767352006828" duration="9491000" />
     </task>
     <task id="LOCAL-00001" summary="big changes chap2 houses le dico est devenu houses_">
       <option name="closed" value="true" />
@@ -139,7 +139,15 @@
       <option name="project" value="LOCAL" />
       <updated>1767366684559</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="fct1 chp4">
+      <option name="closed" value="true" />
+      <created>1767369943237</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1767369943237</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -150,7 +158,8 @@
     <MESSAGE value="fin chap2" />
     <MESSAGE value="bug import" />
     <MESSAGE value="debut chp4" />
-    <option name="LAST_COMMIT_MESSAGE" value="debut chp4" />
+    <MESSAGE value="fct1 chp4" />
+    <option name="LAST_COMMIT_MESSAGE" value="fct1 chp4" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hogwart$chapter_1.coverage" NAME="chapter_1 Coverage Results" MODIFIED="1766342321466" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/../Hogwarts/Chapters" />

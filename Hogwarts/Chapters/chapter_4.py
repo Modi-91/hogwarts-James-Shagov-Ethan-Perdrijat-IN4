@@ -1,7 +1,6 @@
 from universe import character
 from universe.house import *
-from data import *
-import json
+from random import randint
 
 from utils.input_utils import read_json_file
 
@@ -14,8 +13,8 @@ def is_player(house):
         return False
 
 def create_team(house, team_data, is_player=False, player=None):
-    data=read_json_file("data/teams_quidditch.json")
-    house_data=data[house]
+    team_data=read_json_file(team_data)
+    house_data=team_data[house]
     players=house_data["players"]
     if not is_player:
          pass
@@ -38,3 +37,9 @@ def create_team(house, team_data, is_player=False, player=None):
         'players': players
     }
     return team
+def attempt_goal(attacking_team, defending_team, player_is_seeker=False):
+    chance_goal=randint(1,10)
+    if chance_goal>=6:
+        attacking_team['has_scored']+=10
+        attacking_team['has_scored']+=1
+
