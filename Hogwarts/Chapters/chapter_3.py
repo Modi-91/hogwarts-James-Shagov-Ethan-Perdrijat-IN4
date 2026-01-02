@@ -5,7 +5,7 @@ import random
 
 def learn_spells(character, file_path="data/spells.json"):
     print("\nYou begin your magic lessons at Hogwarts...")
-    spells_data = load_file(file_path)
+    spells_data = read_json_file(file_path)
 
 offensive = []
 defensive = []
@@ -46,7 +46,7 @@ def magic_quiz(character, file_path="data/magic_quiz.json"):
     print("\nWelcome to the Hogwarts magic quiz!")
     print("Answer the 4 questions correctly to earn points for your house.")
 
-    questions_data = load_file(file_path)
+    questions_data = read_json_file(file_path)
     selected_questions = []
 
     while len(selected_questions) < 4:
