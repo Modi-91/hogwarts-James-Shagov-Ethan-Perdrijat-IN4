@@ -33,7 +33,7 @@ utility = []
             learned_spells.append(s)
 
     for spell in learned_spells:
-        add_item(character, "Spells", spell["name"])
+        add_item(character_, "Spells", spell["name"])
         print(f"You have just learned the spell: {spell['name']} ({spell['type']})")
         input("Press Enter to continue...")
 
@@ -78,6 +78,6 @@ def start_chapter_3(character, houses):
     if user_house:
         update_house_points(houses, user_house, points)
 
-display_winning_house(houses)
+display_winning_house(houses_)
 display_character(character)
 

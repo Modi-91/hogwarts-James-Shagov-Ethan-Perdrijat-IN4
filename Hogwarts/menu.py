@@ -23,10 +23,14 @@ def launch_menu_choice():
         display_main_menu()
         choice = input()
         if choice == "1":
-            start_chapter_1()
-            start_chapter_2()
-            start_chapter_3()
-            start_chapter_4()
+            print("--- Chapter 1 ---")
+            character_ = start_chapter_1() # Doit retourner le perso
+
+            print("--- Chapter 2 ---")
+            start_chapter_2(character_)
+
+            print("--- Chapter 3 ---")
+            start_chapter_3(character_, houses)
         elif choice == "2":
             print("Thank you for playing.")
             en_cours = False

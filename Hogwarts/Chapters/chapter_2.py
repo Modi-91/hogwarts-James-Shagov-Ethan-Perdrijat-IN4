@@ -148,4 +148,3 @@ def start_chapter_2(mon_personnage):
     input()
     print("📚 Get ready for your first day of classes! 📚")
     print()
-start_chapter_2()
