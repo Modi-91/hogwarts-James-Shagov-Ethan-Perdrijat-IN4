@@ -28,7 +28,7 @@ def meet_friends(mon_personnage):
             c+=1
             if c==index:
                 attrib = nb
-        character.attributes[attrib]+=1
+        mon_personnage["Attributes"][attrib] += 1
 
         if friend == "Ron Weasley":
             if index == 0:

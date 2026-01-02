@@ -70,10 +70,11 @@ attributes={
     }
 
 def assign_house(character, questions):
-    houses_["Gryffindor"] = 2 * character.attributes.get("courage", 0)
-    houses_["Slytherin"] = 2 * character.attributes.get("ambition", 0)
-    houses_["Hufflepuff"] = 2 * character.attributes.get("loyalty", 0)
-    houses_["Ravenclaw"] = 2 * character.attributes.get("intelligence", 0)
+    attrs = character["Attributes"]
+    houses_["Gryffindor"] = 2 * attrs.get("courage", 0)
+    houses_["Slytherin"] = 2 * attrs.get("ambition", 0)
+    houses_["Hufflepuff"] = 2 * attrs.get("loyalty", 0)
+    houses_["Ravenclaw"] = 2 * attrs.get("intelligence", 0)
     for step in questions:
         choice= ask_choice(step[0],step[1])
         c = 0
