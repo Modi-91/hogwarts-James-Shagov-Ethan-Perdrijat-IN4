@@ -1,7 +1,7 @@
 from Hogwarts.Chapters.chapter_1 import *
 from Hogwarts.Chapters.chapter_2 import *
 from Hogwarts.Chapters.chapter_3 import *
-from Hogwarts.Chapters.chapter_4 import *
+
 
 
 def display_main_menu():
