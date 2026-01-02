@@ -230,7 +230,8 @@ def start_chapter_1():
     print(receive_letter())
     print(meet_hagrid())
     print(buy_supplies(mon_personnage))
+
     print("End of Chapter 1! Your adventure begins at Hogwarts...")
     print(display_character(mon_personnage))
+    return mon_personnage
 
-print(start_chapter_1())

@@ -1,6 +1,7 @@
 from Hogwarts.universe.character import *
 from Hogwarts.universe.house import *
 
+
 def meet_friends(mon_personnage):
     NewFriends= {"Ron Weasley": ("Hi! I'm Ron Weasley. Mind if I sit with you?",
                                 ["Sure, have a seat!", "Sorry, I prefer to travel alone."],
@@ -25,7 +26,7 @@ def meet_friends(mon_personnage):
             c+=1
             if c==index:
                 attrib = nb
-        mon_personnage["Attributes"][attrib] += 1
+                mon_personnage["Attributes"][attrib] += 1
 
         if friend == "Ron Weasley":
             if index == 0:
@@ -57,7 +58,7 @@ def meet_friends(mon_personnage):
     print("The train continues its journey. Hogwarts Castle appears on the horizon...")
     print("Your choices already say a lot about your personality!")
     print()
-    print("Your updated attributes:", character.attributes)
+    print("Your updated attributes:", mon_personnage["Attributes"])
     input()
     return NewFriends
 
@@ -104,7 +105,7 @@ def sorting_ceremony(mon_personnage):
     print("The sorting ceremony begins in the Great Hall...")
     print("The Sorting Hat observes you for a long time before asking its questions:")
     print()
-    assign_house(character, questions)
+    assign_house(mon_personnage, questions)
     print("Summary of scores:")
     for house in houses_:
         print(house,":",houses_[house]," points")
@@ -112,7 +113,7 @@ def sorting_ceremony(mon_personnage):
     print("The sorting hat exclaims:", finalhouse, "!!!")
     print("You join the", finalhouse, "students to loud cheers!")
     input("Press Enter to enter your new common room")
-    return character
+    return mon_personnage
 
 def enter_common_room(mon_personnage):
     houses=read_json_file('../data/houses.json')
