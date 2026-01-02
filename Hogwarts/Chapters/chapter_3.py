@@ -33,7 +33,7 @@ def learn_spells(character, file_path="data/spells.json"):
             learned_spells.append(s)
 
     for spell in learned_spells:
-        add_item(character_, "Spells", spell["name"])
+        add_item(character, "Spells", spell["name"])
         print(f"You have just learned the spell: {spell['name']} ({spell['type']})")
         input("Press Enter to continue...")
 
@@ -59,13 +59,12 @@ def magic_quiz(character, file_path="data/magic_quiz.json"):
     for item in selected_questions:
         print(f"{i}. {item['question']}")
         user_answer = ask_text("> ")
-
-    if user_answer.strip().lower() == item['answer'].strip().lower():
-        print("Correct answer! +25 points for your house.")
-        score += 25
-    else:
-        print(f"Wrong answer. The correct answer was: {item['answer']}")
-        i += 1
+        if user_answer.strip().lower() == item['answer'].strip().lower():
+            print("Correct answer! +25 points for your house.")
+            score += 25
+        else:
+            print(f"Wrong answer. The correct answer was: {item['answer']}")
+            i += 1
 
     print(f"Score obtained: {score} points")
     return score
@@ -77,7 +76,6 @@ def start_chapter_3(character, houses):
     user_house = character.get("House")
     if user_house:
         update_house_points(houses, user_house, points)
-
-display_winning_house(houses_)
-display_character(character)
+    display_winning_house(houses_)
+    display_character(character)
 
