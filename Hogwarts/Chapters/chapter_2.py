@@ -113,6 +113,7 @@ def sorting_ceremony(mon_personnage):
     print("The sorting hat exclaims:", finalhouse, "!!!")
     print("You join the", finalhouse, "students to loud cheers!")
     input("Press Enter to enter your new common room")
+    mon_personnage["House"] = finalhouse
     return mon_personnage
 
 def enter_common_room(mon_personnage):

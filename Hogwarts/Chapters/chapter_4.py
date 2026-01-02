@@ -1,8 +1,7 @@
-from universe import character
-from universe.house import *
-from random import randint
-
-from utils.input_utils import read_json_file
+from random import random
+from Hogwarts.universe.house import *
+from Hogwarts.universe.character import *
+from Hogwarts.utils.input_utils import *
 
 
 def is_player(house):
@@ -12,37 +11,35 @@ def is_player(house):
     else:
         return False
 
-def create_team(house, team_data, is_player=False, player=None):
-    team_data=read_json_file("data/teams_quidditch.json")
-    house_data=team_data[house]
-    players=house_data["players"]
-    if not is_player:
-         pass
-    else:
-        new_players=[]
-        blaze=character["First Name"]+" "+character["Last Name"]
-        blaze+=" (Seeker)"
-        new_players.append(blaze)
-        for player in players:
-            if player != blaze:
-                new_players.append(player)
-        players=new_players
 
-    team={
-        'name': house,
+def create_team(house_name, character):
+    # Chemin corrigé pour être relatif à la racine du projet
+    team_data = read_json_file("data/teams_quidditch.json")
+    if not team_data or house_name not in team_data:
+        print(f"Erreur : Données pour {house_name} introuvables.")
+        return None
+
+    house_info = team_data[house_name]
+    players = list(house_info["players"])  # Copie de la liste
+
+    # On insère le joueur comme Attrapeur (Seeker)
+    player_name = f"{character['First Name']} {character['Last Name']} (Seeker)"
+    # On remplace le dernier joueur par le personnage
+    players[-1] = player_name
+
+    return {
+        'name': house_name,
         'score': 0,
-        'has_scored': 0,
         'has_stopped': 0,
-        'caught_snitch': False,
-        'players': players
+        'players': players,
+        'caught_snitch': False
     }
-    return team
 
-def attempt_goal(attacking_team, defending_team, player_is_seeker=False):
-    chance_goal=randint(1,10)
+def attempt_goal(attacking_team, defending_team, character, player_is_seeker=False):
+    chance_goal=random.randint(1,10)
     if chance_goal>=6:
-        attacking_team['has_scored']+=10
-        attacking_team['has_scored']+=1
+        attacking_team['score']+=10
+        attacking_team['score']+=1
         if player_is_seeker:
             scorer = character["First Name"]+" "+character["Last Name"]
         else:
@@ -81,50 +78,56 @@ def display_team(house, team):
         print("- " + str(player))
 
 
-def quidditch_match(mon_personage, houses):
-    # 1. Charger les données en utilisant ta fonction spécifique
-    teams_data = read_json_file('teams_quidditch.json')
-    player_house = mon_personage['house']
+def quidditch_match(character, houses):
+    print("\n--- WELCOME TO THE QUIDDITCH PITCH ---")
+    player_house = character.get("House")
 
-    opponents_list = []
-    for h in teams_data.keys():
-        if h != player_house:
-            opponents_list.append(h)
+    if not player_house:
+        print("You don't have a house yet! The match cannot start.")
+        return
 
-    opposing_house = random.choice(opponents_list)
-    player_team = create_team(player_house, teams_data)
-    opposing_team = create_team(opposing_house, teams_data)
-    display_team(player_house, player_team)
-    print("")
-    display_team(opposing_house, opposing_team)
-    print("\nYour role is Seeker!")
+    # Chargement des adversaires
+    teams_data = read_json_file('data/teams_quidditch.json')
+    opponents = [h for h in teams_data.keys() if h != player_house]
+    opposing_house = random.choice(opponents)
+
+    player_team = create_team(player_house, character)
+    opposing_team = create_team(opposing_house, character)
+
+    print(f"\nMatch: {player_house} vs {opposing_house}!")
+
     round_num = 1
     snitch_caught = False
-    while round_num <= 20 and snitch_caught == False:
-        print("\n--- Round " + str(round_num) + " ---")
-        attempt_goal(player_team, opposing_team, True)
-        attempt_goal(opposing_team, player_team, False)
-        display_score(player_team, opposing_team)
-        if golden_snitch_appears():
-            winner_dict = catch_golden_snitch(player_team, opposing_team)
-            print("\n*** THE GOLDEN SNITCH HAS BEEN CAUGHT BY " + str(winner_dict['name']).upper() + "! ***")
-            snitch_caught = True
-        if snitch_caught == False:
-            input("Press Enter to move on to the next round...")
-            round_num = round_num + 1
-    print("\n--- FINAL SCORE ---")
-    display_score(player_team, opposing_team)
-    final_winner = ""
-    if player_team['score'] > opposing_team['score']:
-        print("Outcome: You win!")
-        final_winner = player_house
-    elif opposing_team['score'] > player_team['score']:
-        print("Outcome: You lose!")
-        final_winner = opposing_house
-    else:
-        print("Outcome: It's a tie!")
-    if final_winner != "":
-        update_house_points(houses, final_winner, 500)
-        print("The house " + str(final_winner) + " earns 500 points!")
 
+    while round_num <= 10 and not snitch_caught:
+        print(f"\nRound {round_num}")
+        attempt_goal(player_team, opposing_team, character, True)
+        attempt_goal(opposing_team, player_team, character, False)
+        if random.randint(1, 10) == 10:
+            winner_team = random.choice([player_team, opposing_team])
+            winner_team['score'] += 150
+            winner_team['caught_snitch'] = True
+            print(f"\n*** THE SNITCH WAS CAUGHT BY {winner_team['name'].upper()}! ***")
+            snitch_caught = True
+
+        if not snitch_caught:
+            input("Press Enter for next round...")
+            round_num += 1
+
+    print("\n--- FINAL SCORE ---")
+    print(f"{player_team['name']}: {player_team['score']}")
+    print(f"{opposing_team['name']}: {opposing_team['score']}")
+
+    if player_team['score'] > opposing_team['score']:
+        print("Victory! You earn 500 points for your house.")
+        update_house_points(houses, player_house, 500)
+    else:
+        print(f"Defeat... {opposing_house} wins the match.")
+
+
+def start_chapter_4_quidditch(mon_personage, houses):
+    quidditch_match(mon_personage, houses)
+    print("\nEnd of Chapter 4 — What an incredible performance on the field!")
+    display_winning_house(houses_)
+    display_character(mon_personage)
 

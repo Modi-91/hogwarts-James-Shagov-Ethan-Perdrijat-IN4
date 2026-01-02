@@ -69,25 +69,24 @@ attributes={
     "intelligence":0
     }
 
+
 def assign_house(character, questions):
+    # Correction : Utiliser les crochets pour accéder aux 'Attributes' du dictionnaire character
     attrs = character["Attributes"]
     houses_["Gryffindor"] = 2 * attrs.get("courage", 0)
     houses_["Slytherin"] = 2 * attrs.get("ambition", 0)
     houses_["Hufflepuff"] = 2 * attrs.get("loyalty", 0)
     houses_["Ravenclaw"] = 2 * attrs.get("intelligence", 0)
+
     for step in questions:
-        choice= ask_choice(step[0],step[1])
-        c = 0
-        for nb in houses_:
-            c += 1
-            if c == choice:
-                    house_name = nb
+        choice = ask_choice(step[0], step[1])
+        # On récupère le nom de la maison correspondant au choix (1, 2, 3 ou 4)
+        house_list = ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"]
+        house_name = house_list[choice - 1]
         update_house_points(houses_, house_name, 3)
-        print()
-
-
 
     return houses_
+
 
 
 
