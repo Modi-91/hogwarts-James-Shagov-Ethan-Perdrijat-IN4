@@ -1,5 +1,6 @@
 from utils.input_utils import *
 import random
+
 ########################################################################################################################
 #Fonction n°1
 #This function is used to update the score of a specific house. It takes as a parameter a dictionary
@@ -74,7 +75,7 @@ def assign_house(character, questions):
     houses_["Hufflepuff"] = 2 * character.attributes.get("loyalty", 0)
     houses_["Ravenclaw"] = 2 * character.attributes.get("intelligence", 0)
     for step in questions:
-        choice=ask_choice(step[0],step[1])
+        choice= ask_choice(step[0],step[1])
         c = 0
         for nb in houses_:
             c += 1

@@ -4,7 +4,7 @@ from universe.house import *
 
 
 
-def meet_friends(character):
+def meet_friends(mon_personnage):
     NewFriends= {"Ron Weasley": ("Hi! I'm Ron Weasley. Mind if I sit with you?",
                                 ["Sure, have a seat!", "Sorry, I prefer to travel alone."],
                                 {"loyalty": 1, "ambition": 1}),
@@ -103,7 +103,7 @@ def welcome_message():
     print()
     input("Press Enter to continue to the Sorting Ceremony...")
 
-def sorting_ceremony(character):
+def sorting_ceremony(mon_personnage):
     print("The sorting ceremony begins in the Great Hall...")
     print("The Sorting Hat observes you for a long time before asking its questions:")
     print()
@@ -117,7 +117,7 @@ def sorting_ceremony(character):
     input("Press Enter to enter your new common room")
     return character
 
-def enter_common_room(character):
+def enter_common_room(mon_personnage):
     houses=read_json_file('../data/houses.json')
     finalhouse=display_winning_house(houses_)
     print('You follow the prefects through the castle corridors...')
@@ -132,12 +132,12 @@ def enter_common_room(character):
             colors=",".join(house_info["colors"])
             print("Your house colors: ",colors)
 
-def start_chapter_2(character):
-    meet_friends(character)
+def start_chapter_2(mon_personnage):
+    meet_friends(mon_personnage)
     welcome_message()
-    sorting_ceremony(character)
-    enter_common_room(character)
-    display_character(character)
+    sorting_ceremony(mon_personnage)
+    enter_common_room(mon_personnage)
+    display_character(mon_personnage)
     print(" " * 20 + "✨ CHAPTER 2 COMPLETE ✨")
     print()
     print("As you settle into your dormitory, you can hardly believe")
@@ -148,4 +148,4 @@ def start_chapter_2(character):
     input()
     print("📚 Get ready for your first day of classes! 📚")
     print()
-start_chapter_2(character)
+start_chapter_2()
