@@ -1,5 +1,4 @@
-from utils.input_utils import *
-import random
+from Hogwarts.utils.input_utils import *
 
 ########################################################################################################################
 #Fonction n°1

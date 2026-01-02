@@ -1,5 +1,4 @@
-from utils.input_utils import *
-
+from Hogwarts.utils.input_utils import *
 ########################################################################################################################
 #Fonction n°1
 #Cette fonction crée un dictionnaire pour représenter le personnage du joueur, en utilisant la structure suivante:

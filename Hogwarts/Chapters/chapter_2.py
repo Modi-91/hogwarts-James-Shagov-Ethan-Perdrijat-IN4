@@ -1,8 +1,5 @@
-from universe import character
-from universe.character import *
-from universe.house import *
-
-
+from Hogwarts.universe.character import *
+from Hogwarts.universe.house import *
 
 def meet_friends(mon_personnage):
     NewFriends= {"Ron Weasley": ("Hi! I'm Ron Weasley. Mind if I sit with you?",

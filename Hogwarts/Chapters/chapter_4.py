@@ -1,7 +1,8 @@
-from universe.house import *
+from Hogwarts.universe.house import *
 from Hogwarts.utils.input_utils import *
+import random
 from data import *
-import json
+
 
 def is_player(house):
     final_house = display_winning_house(houses_)
@@ -23,3 +24,7 @@ def create_team(house, team_data, is_player=False, player=None):
         'caught_snitch': False,
 
     }
+
+
+
+def attempt_goal(attacking_team, defending_team, player_is_seeker=False):

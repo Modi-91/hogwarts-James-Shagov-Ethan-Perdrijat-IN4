@@ -3,7 +3,6 @@ from Hogwarts.universe.character import *
 from Hogwarts.universe.house import *
 import random
 
-from utils.input_utils import read_json_file
 
 
 def learn_spells(character, file_path="data/spells.json"):
