@@ -1,7 +1,9 @@
-from Hogwarts.universe.house import *
-from Hogwarts.utils.input_utils import *
-import random
+from universe import character
+from universe.house import *
 from data import *
+import json
+
+from utils.input_utils import read_json_file
 
 
 def is_player(house):
@@ -12,9 +14,20 @@ def is_player(house):
         return False
 
 def create_team(house, team_data, is_player=False, player=None):
-    data = read_json_file("data/teams_quidditch.json")
-    for teams in data:
-        if teams==house:
+    data=read_json_file("data/teams_quidditch.json")
+    house_data=data[house]
+    players=house_data["players"]
+    if not is_player:
+         pass
+    else:
+        new_players=[]
+        blaze=character["First Name"]+" "+character["Last Name"]
+        blaze+=" (Seeker)"
+        new_players.append(blaze)
+        for player in players:
+            if player != blaze:
+                new_players.append(player)
+        players=new_players
 
     team={
         'name': house,
@@ -22,9 +35,6 @@ def create_team(house, team_data, is_player=False, player=None):
         'has_scored': 0,
         'has_stopped': 0,
         'caught_snitch': False,
-
+        'players': players
     }
-
-
-
-def attempt_goal(attacking_team, defending_team, player_is_seeker=False):
+    return team
