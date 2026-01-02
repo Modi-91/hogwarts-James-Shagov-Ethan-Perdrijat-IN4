@@ -31,6 +31,11 @@ def launch_menu_choice():
 
             print("--- Chapter 3 ---")
             start_chapter_3(character_, houses)
+
+            print("--- Chapter 4 ---")
+            start_chapter_4()
+
+
         elif choice == "2":
             print("Thank you for playing.")
             en_cours = False

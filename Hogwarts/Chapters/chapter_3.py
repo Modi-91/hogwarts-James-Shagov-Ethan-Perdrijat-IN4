@@ -3,8 +3,6 @@ from Hogwarts.universe.character import *
 from Hogwarts.universe.house import *
 import random
 
-
-
 def learn_spells(character, file_path="data/spells.json"):
     print("\nYou begin your magic lessons at Hogwarts...")
     spells_data = read_json_file(file_path)
@@ -80,4 +78,5 @@ def start_chapter_3(character, houses):
         update_house_points(houses, user_house, points)
     display_winning_house(houses_)
     display_character(character)
+    print(" " * 20 + "✨ CHAPTER 3 COMPLETE ✨")
 

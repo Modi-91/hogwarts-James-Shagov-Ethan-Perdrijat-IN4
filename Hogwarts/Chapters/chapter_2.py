@@ -116,7 +116,7 @@ def sorting_ceremony(mon_personnage):
     return mon_personnage
 
 def enter_common_room(mon_personnage):
-    houses=read_json_file('../data/houses.json')
+    houses=read_json_file('data/houses.json')
     finalhouse=display_winning_house(houses_)
     print('You follow the prefects through the castle corridors...')
     print()
@@ -144,5 +144,5 @@ def start_chapter_2(mon_personnage):
     input()
     print("Tomorrow, your magical education begins...")
     input()
-    print("📚 Get ready for your first day of classes! 📚")
+    print(" Get ready for your first day of classes! ")
     print()
