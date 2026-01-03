@@ -6,7 +6,7 @@ from Hogwarts.Chapters.chapter_4 import *
 
 def display_main_menu():
     print("1. Start Chapter 1 – Arrival in the magical world. "
-          "2. Exit the game.")
+          "\n""2. Exit the game.")
     return
 
 
@@ -35,12 +35,12 @@ def launch_menu_choice():
 
             print("--- Chapter 4 ---")
             start_chapter_4_quidditch(character_, houses)
-            print("\nFélicitations ! L'aventure est terminée. Le jeu va maintenant se fermer.")
+            print("\nCongratulations! The adventure is over. The game will now close.")
             en_cours = False
 
         elif choice == "2":
-            print("Thank you for playing.")
+            print("Thank's for playing.")
             en_cours = False
 
         else:
-            print("Error : invalid choice. please chose '1' to play or '2' to quit the game.")  #
+            print("Error : invalid choice. please chose '1' to play or '2' to quit the game.")

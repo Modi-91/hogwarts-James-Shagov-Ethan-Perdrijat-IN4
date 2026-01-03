@@ -86,45 +86,28 @@ CATALOGUE_PETS = {
 
 REQUIRED_ITEMS = ["Magic Wand", "Wizard Robe", "Potions Book"]
 
-
-# --- Fonction Principale ---
-
 def buy_supplies(character):
-    """
-    Permet au personnage d'acheter les fournitures scolaires requises sur Diagon Alley.
-    Le joueur doit acheter les trois articles essentiels et choisir un animal de compagnie.
-    Si le budget est insuffisant ou si un article obligatoire est oublié, le joueur perd.
-    """
-
     print("Welcome to Diagon Alley!")
     current_money = character['Money']
     required_to_buy = REQUIRED_ITEMS.copy()
-
-    # --- Étape 1: Afficher le catalogue ---
     print("\nCatalog of available items:")
     for num, item in CATALOGUE_ITEMS.items():
         req_status = " (required)" if item['required'] else ""
         print(f"{num}. {item['name']} - {item['price']} Galleons{req_status}")
-
-    # --- Étape 2: Achat des articles requis ---
     while required_to_buy:
         print("\n" + "=" * 30)
         print(f"You have {current_money} Galleons.")
         print(f"Remaining required items: {', '.join(required_to_buy)}")
-
-        # Saisie utilisateur sécurisée
         try:
             choice = input("Enter the number of the item to buy: ")
             if choice.lower() == 'exit':
                 print("Game ended by user.")
-                return False  # Terminer le jeu
+                return False
 
             item_number = int(choice)
         except ValueError:
             print("Invalid input. Please enter a number.")
             continue
-
-        # Validation de l'article choisi
         if item_number not in CATALOGUE_ITEMS:
             print("Invalid item number.")
             continue
@@ -133,36 +116,24 @@ def buy_supplies(character):
         item_name = chosen_item['name']
         item_price = chosen_item['price']
 
-        # Vérification du budget
         if current_money < item_price:
             print(f"You do not have enough Galleons to buy the {item_name} (need {item_price}).")
-
-            # Si l'article manquant est un article obligatoire, le joueur perd
             if item_name in required_to_buy:
                 print("\n!!! Game Over !!!")
                 print("You could not afford a mandatory item.")
-                return False  # Le joueur perd
+                return False
             continue
 
-        # Processus d'achat
         current_money -= item_price
         character['Inventory'].append(item_name)
 
         print(f"You bought: {item_name} (-{item_price} Galleons).")
 
-        # Mettre à jour la liste des articles obligatoires restants
         if item_name in required_to_buy:
             required_to_buy.remove(item_name)
 
-        # Si un article obligatoire n'est pas acheté *avant* la fin des boucles...
-        # Le `while required_to_buy:` gère déjà cela. On vérifie juste si les
-        # achats obligatoires ont été complétés pour avancer.
-
     print("\nAll required items have been purchased!")
     print("It's time to choose your Hogwarts pet!")
-
-    # --- Étape 3: Choix de l'animal de compagnie ---
-
     print(f"\nYou have {current_money} Galleons.")
     print("\nAvailable pets:")
     for num, pet in CATALOGUE_PETS.items():
@@ -191,23 +162,16 @@ def buy_supplies(character):
         chosen_pet = CATALOGUE_PETS[pet_number]
         pet_name = chosen_pet['name']
         pet_price = chosen_pet['price']
-
-        # Vérification du budget pour l'animal de compagnie
         if current_money < pet_price:
-            # Selon la consigne, si l'on ne peut pas acheter l'animal,
-            # on ne perd pas le jeu, on doit juste faire un autre choix.
             print(f"You do not have enough Galleons to buy a {pet_name} (need {pet_price}). Please choose another pet.")
             continue
 
-        # Processus d'achat de l'animal
         current_money -= pet_price
         character['Inventory'].append(pet_name)
         print(f"You chose: {pet_name} (-{pet_price} Galleons).")
         pet_chosen = True
 
-    # --- Étape 4: Finalisation et affichage de l'inventaire ---
-
-    character['Money'] = current_money  # Mettre à jour l'argent final
+    character['Money'] = current_money
 
     print("\nAll required items have been successfully purchased! Here is your final inventory:")
     print("\nCharacter Profile:")
@@ -215,8 +179,6 @@ def buy_supplies(character):
     print(f"First Name : {character['First Name']}")
     print(f"Money : {character['Money']}")
     print(f"Inventory : {', '.join(character['Inventory'])}")
-
-    # Affichage des attributs (supposant qu'ils sont présents dans le dictionnaire)
     if 'Attributes' in character:
         print("Attributes :")
         for attr, value in character['Attributes'].items():
@@ -231,7 +193,7 @@ def start_chapter_1():
     print(meet_hagrid())
     print(buy_supplies(mon_personnage))
 
-    print("End of Chapter 1! Your adventure begins at Hogwarts...")
+    print(" " * 20 + "✨ CHAPTER 1 COMPLETE ✨")
     print(display_character(mon_personnage))
     return mon_personnage
 

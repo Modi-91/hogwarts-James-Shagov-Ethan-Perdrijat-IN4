@@ -6,11 +6,9 @@ import random
 def learn_spells(character, file_path="data/spells.json"):
     print("\nYou begin your magic lessons at Hogwarts...")
     spells_data = read_json_file(file_path)
-
     offensive = []
     defensive = []
     utility = []
-
     for spell in spells_data:
         if spell["type"] == "Offensive":
             offensive.append(spell)
@@ -18,25 +16,19 @@ def learn_spells(character, file_path="data/spells.json"):
             defensive.append(spell)
         elif spell["type"] == "Utility":
             utility.append(spell)
-
     learned_spells = []
-
     s1 = random.choice(offensive)
     learned_spells.append(s1)
-
     s2 = random.choice(defensive)
     learned_spells.append(s2)
-
     while len(learned_spells) < 5:
         s = random.choice(utility)
         if s not in learned_spells:
             learned_spells.append(s)
-
     for spell in learned_spells:
         add_item(character, "Spells", spell["name"])
         print(f"You have just learned the spell: {spell['name']} ({spell['type']})")
         input("Press Enter to continue...")
-
     print("\nYou have completed your basic spell training at Hogwarts!")
     print("Here are the spells you now master:")
     for spell in learned_spells:
@@ -45,15 +37,12 @@ def learn_spells(character, file_path="data/spells.json"):
 def magic_quiz(character, file_path="data/magic_quiz.json"):
     print("\nWelcome to the Hogwarts magic quiz!")
     print("Answer the 4 questions correctly to earn points for your house.")
-
     questions_data = read_json_file(file_path)
     selected_questions = []
-
     while len(selected_questions) < 4:
         q = random.choice(questions_data)
         if q not in selected_questions:
             selected_questions.append(q)
-
     score = 0
     i = 1
     for item in selected_questions:
