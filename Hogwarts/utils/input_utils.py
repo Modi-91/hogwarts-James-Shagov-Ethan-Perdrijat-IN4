@@ -33,9 +33,6 @@ def ask_number(message, min_val=None, max_val=None):
             print("Error : Please enter a valid integer.")
 
 
-# Exemple d'utilisation :
-# niveau = ask_number("Entrez votre niveau (1-10) : ", min_val=1, max_val=10)
-# print(f"Niveau choisi : {niveau}")
 ########################################################################################################################
 #Fonction n°3
 #Cette fonction affiche une liste numérotée d'options et invite l'utilisateur à faire une sélection en entrant le numéro

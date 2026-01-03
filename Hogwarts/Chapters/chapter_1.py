@@ -2,6 +2,8 @@ from Hogwarts.utils.input_utils import *
 from Hogwarts.universe.character import *
 
 
+test=['1','2','yes','no']
+
 def introduction():
     print("""
     *** Welcome, Young Sorcerer! ***
@@ -42,14 +44,17 @@ def receive_letter():
     1. Yes, of course!
     2. No, I'd rather stay with Uncle Vernon...  
     """)
-    x=int(input("Your choice: "))
-    if x==2:
+    x=input("Your choice: ")
+    while x not in test:
+        x=input("Error! Please enter your choice again: ")
+    if x=='2' or x == 'no':
         print("""You tear up the letter, and Uncle Vernon cheers:
         
             “EXCELLENT! Finally, someone NORMAL in this house!”
             
             The magical world will never know you existed... Game over.
             """)
+        exit()
     return
 
 def meet_hagrid():
@@ -61,8 +66,10 @@ def meet_hagrid():
     1. Yes
     2. No
     """)
-    x=int(input("Your choice: "))
-    if x == 1:
+    x=input("Your choice: ")
+    while x not in test:
+        x=input("Error! Please enter your choice again: ")
+    if x == '1' or x== 'yes':
         print("Hagrid gently insists and takes you along anyway!")
     return
 
@@ -102,20 +109,18 @@ def buy_supplies(character):
             choice = input("Enter the number of the item to buy: ")
             if choice.lower() == 'exit':
                 print("Game ended by user.")
-                return False
-
+                exit()
             item_number = int(choice)
         except ValueError:
             print("Invalid input. Please enter a number.")
             continue
         if item_number not in CATALOGUE_ITEMS:
-            print("Invalid item number.")
+            print("Invalid item number. Please try again.")
             continue
 
         chosen_item = CATALOGUE_ITEMS[item_number]
         item_name = chosen_item['name']
         item_price = chosen_item['price']
-
         if current_money < item_price:
             print(f"You do not have enough Galleons to buy the {item_name} (need {item_price}).")
             if item_name in required_to_buy:
@@ -123,54 +128,43 @@ def buy_supplies(character):
                 print("You could not afford a mandatory item.")
                 return False
             continue
-
         current_money -= item_price
         character['Inventory'].append(item_name)
-
         print(f"You bought: {item_name} (-{item_price} Galleons).")
-
         if item_name in required_to_buy:
             required_to_buy.remove(item_name)
-
     print("\nAll required items have been purchased!")
     print("It's time to choose your Hogwarts pet!")
     print(f"\nYou have {current_money} Galleons.")
     print("\nAvailable pets:")
     for num, pet in CATALOGUE_PETS.items():
         print(f"{num}. {pet['name']} - {pet['price']} Galleons")
-
     pet_chosen = False
     while not pet_chosen:
         print("\nWhich pet do you want?")
         print("1. Owl\n2. Cat\n3. Rat\n4. Toad")
-
         try:
             pet_choice = input("Your choice: ")
             if pet_choice.lower() == 'exit':
                 print("Game ended by user.")
                 return False
-
             pet_number = int(pet_choice)
         except ValueError:
             print("Invalid input. Please enter a number.")
             continue
-
         if pet_number not in CATALOGUE_PETS:
             print("Invalid pet number.")
             continue
-
         chosen_pet = CATALOGUE_PETS[pet_number]
         pet_name = chosen_pet['name']
         pet_price = chosen_pet['price']
         if current_money < pet_price:
             print(f"You do not have enough Galleons to buy a {pet_name} (need {pet_price}). Please choose another pet.")
             continue
-
         current_money -= pet_price
         character['Inventory'].append(pet_name)
         print(f"You chose: {pet_name} (-{pet_price} Galleons).")
         pet_chosen = True
-
     character['Money'] = current_money
 
     print("\nAll required items have been successfully purchased! Here is your final inventory:")
@@ -183,7 +177,6 @@ def buy_supplies(character):
         print("Attributes :")
         for attr, value in character['Attributes'].items():
             print(f"- {attr} : {value}")
-
     return
 
 def start_chapter_1():

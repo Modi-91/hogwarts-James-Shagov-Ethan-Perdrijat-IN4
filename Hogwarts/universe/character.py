@@ -28,8 +28,6 @@ def at(attributes):
         attributes[elt]=x
     return attributes
 
-
-
 def init_character(last_name, first_name, attributes):
     character = {"Last Name": last_name,
             "First Name": first_name,

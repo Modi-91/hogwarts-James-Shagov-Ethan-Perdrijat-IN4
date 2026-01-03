@@ -111,7 +111,7 @@ def quidditch_match(character, houses):
 
 def start_chapter_4_quidditch(mon_personage, houses):
     quidditch_match(mon_personage, houses)
-    print(" " * 20 + "✨ CHAPTER 3 COMPLETE ✨")
+    print(" " * 20 + "✨ CHAPTER 4 COMPLETE ✨")
     print(" " * 15 + "What an incredible performance on the field!")
     display_winning_house(houses_)
     display_character(mon_personage)
